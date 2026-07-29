@@ -232,7 +232,7 @@ st.markdown(
 
 if all_no > 0:
     items_html = "".join(
-        f'<div class="outstanding-item"> {item}</div>'
+        f'<div class="outstanding-item">No — {item}</div>'
         for item in outstanding_items
     )
     st.markdown(
@@ -244,14 +244,137 @@ if all_no > 0:
     )
 elif all_open > 0:
     st.info(f"{all_open} question(s) not yet answered. Complete all questions to finish the assessment.")
-else:
-    st.markdown(
-        '<div class="all-done">'
-        'All questions answered. Review any No responses and complete all required actions '
-        'before storing this checklist as your compliance evidence.'
-        '</div>',
-        unsafe_allow_html=True
+
+# ── Download section
+st.markdown("---")
+
+from datetime import datetime
+
+# Determine document type
+all_complete = (all_yes == total_q)
+
+if all_complete:
+    st.success("All 28 questions answered Yes. Your assessment is complete.")
+    doc_type  = "Completion Confirmation"
+    doc_label = "Download Completion Confirmation"
+    doc_note  = (
+        "This document is your compliance evidence record under Article 26(5). "
+        "Store it securely for at least six months."
     )
+else:
+    st.warning(
+        f"Assessment not yet complete — {all_yes} of {total_q} questions answered Yes. "
+        f"You can download a progress report now, but it is not a compliance evidence document."
+    )
+    doc_type  = "Progress Report (Incomplete)"
+    doc_label = "Download Progress Report"
+    doc_note  = (
+        "This is a progress report only. It is not compliance evidence under Article 26(5). "
+        "Complete all outstanding actions and answer all questions Yes to obtain the completion confirmation."
+    )
+
+st.markdown(f"#### {doc_label}")
+st.markdown(
+    "Enter your organisation name below. It will appear on the document only. "
+    "It is not saved or stored anywhere."
+)
+
+sme_name = st.text_input(
+    label="Organisation name",
+    placeholder="e.g. GreenLeaf Retail Ltd",
+    max_chars=100
+)
+
+if sme_name.strip():
+    now = datetime.now().strftime("%d %B %Y, %H:%M")
+
+    lines = []
+    lines.append("=" * 70)
+    lines.append("LIGHTWEIGHT BIAS RISK ASSESSMENT FRAMEWORK")
+    lines.append(doc_type.upper())
+    lines.append("=" * 70)
+    lines.append(f"Organisation      : {sme_name.strip()}")
+    lines.append(f"Date              : {now}")
+    lines.append(f"Total questions   : {total_q}")
+    lines.append(f"Compliant (Yes)   : {all_yes}")
+    lines.append(f"Action required   : {all_no}")
+    lines.append(f"Not answered      : {all_open}")
+    lines.append("")
+
+    if all_complete:
+        lines.append(
+            "This document confirms that the above-named organisation has "
+            "completed all 28 questions of the Lightweight Bias Risk Assessment "
+            "Framework and answered Yes to each item. This record serves as "
+            "compliance evidence under Article 26(5) of Regulation (EU) "
+            "2024/1689 (EU AI Act)."
+        )
+    else:
+        lines.append(
+            "This document is a progress report only. The above-named organisation "
+            "has not yet completed all 28 questions of the Lightweight Bias Risk "
+            "Assessment Framework. This document does not constitute compliance "
+            "evidence under Article 26(5) of Regulation (EU) 2024/1689 (EU AI Act). "
+            "Complete all outstanding actions and answer all questions Yes to obtain "
+            "the completion confirmation."
+        )
+
+    lines.append("")
+    lines.append("-" * 70)
+    lines.append("CHECKLIST RESPONSES")
+    lines.append("-" * 70)
+    lines.append("")
+
+    for i, phase in enumerate(PHASES):
+        lines.append(phase["name"].upper())
+        lines.append(phase["articles"])
+        lines.append("")
+        for q in phase["questions"]:
+            key    = ans_key(i, q["id"])
+            answer = st.session_state.answers.get(key, "Not answered")
+            if answer == "Select":
+                answer = "Not answered"
+            status = "Yes" if answer == "Yes" else ("No" if answer == "No" else "Not answered")
+            lines.append(f"  Q{q['id']}  [{status}]  {q['q']}")
+            lines.append(f"            Article : {q['article']}")
+            if answer == "No":
+                lines.append(f"            Action  : {q['action']}")
+            lines.append("")
+        lines.append("")
+
+    lines.append("=" * 70)
+    lines.append("LEGAL NOTICE")
+    lines.append("=" * 70)
+    lines.append(
+        "This framework provides the minimum viable compliance pathway for "
+        "SME deployers under Articles 4, 6, 9, 10, 11, 13, 14, and 26 of "
+        "Regulation (EU) 2024/1689 (EU AI Act). It does not replace legal "
+        "advice and does not constitute a formal conformity assessment. "
+        "Retain this document for at least six months as required by "
+        "Article 26(6) of the EU AI Act."
+    )
+    lines.append("=" * 70)
+    lines.append("")
+    lines.append(
+        "No personal data was collected or stored during this assessment. "
+        "The organisation name above was used solely to generate this document."
+    )
+
+    report_text = "\n".join(lines)
+    safe_name   = sme_name.strip().replace(" ", "_").replace("/", "-")
+    file_type   = "confirmation" if all_complete else "progress"
+
+    st.download_button(
+        label=doc_label,
+        data=report_text,
+        file_name=f"bias_framework_{file_type}_{safe_name}_{datetime.now().strftime('%Y%m%d')}.txt",
+        mime="text/plain"
+    )
+
+    st.caption(doc_note)
+
+else:
+    st.info("Enter your organisation name above to enable the download.")
 
 st.markdown("---")
 st.caption(
