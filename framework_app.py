@@ -60,7 +60,7 @@ html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
 
 PHASES = [
     {
-        "name": "Phase 1 — System Identification",
+        "name": "Phase 1 - System Identification",
         "color": "phase-1",
         "articles": "Articles: 4 · 6 · 11 · 13 · 26(1) · 26(7) · 26(11)",
         "purpose": "Before bias assessment can begin, the SME must identify the AI tool, confirm its legal classification, and ensure all affected parties are informed. High-risk classification is governed by Article 6 and Annex III, Point 4(a).",
@@ -74,22 +74,18 @@ PHASES = [
         ]
     },
     {
-        "name": "Phase 2 — Data Governance and Bias Examination",
+        "name": "Phase 2 - Data Governance and Bias Examination",
         "color": "phase-2",
         "articles": "Articles: 10 · 10(5) · 26(4)",
-        "purpose": "Operationalise Article 10 into deployer-executable fairness metrics on existing hiring outcome data, without needing access to the provider's training data or building a machine learning model. Four metrics are applied: Demographic Parity, Disparate Impact Ratio, Selection Rate by Subgroup, and Proxy Variable Check.",
+        "purpose": "Operationalise Article 10 into deployer executable checks on existing hiring outcome data, without needing access to the provider's training data or building a machine learning model. Two checks are applied: Disparate Impact Ratio and Proxy Variable Check. Demographic Parity and Selection Rate by Subgroup were dropped as redundant or too calculation-intensive for a lightweight, non-expert checklist. Where the SME holds historical applicant data, this phase should be run on that batch before the tool is used on any live candidate; otherwise it is completed retrospectively once enough live decisions have accumulated.",
         "questions": [
-            {"id":"2.1","q":"Do you know what data the AI tool was trained on — for example, historical CVs, past hiring decisions, or psychometric test results?","article":"Art. 10, 26(4)","action":"Request a written description of the training data from the supplier. If the supplier refuses, document the refusal as a high-severity risk in Phase 3."},
-            {"id":"2.2","q":"Has the training data been checked to confirm it includes a representative sample of candidates from different genders, age groups, and nationalities?","article":"Art. 10(5)","action":"Request a demographic breakdown of the training data from the supplier. If data is skewed toward one demographic group, document this as a bias risk in Phase 3."},
-            {"id":"2.3","q":"Has the tool been checked to confirm that male and female candidates are approved at approximately equal rates? (Demographic Parity)","article":"Art. 10(5)","action":"Calculate the hire rate for male and female candidates separately. If rates differ by more than 5 percentage points, record a demographic parity violation and proceed to Phase 4."},
-            {"id":"2.4","q":"Has the disparate impact ratio been calculated for gender and age groups? (Hire rate of lower-rate group divided by hire rate of higher-rate group. Below 0.8 = potential discrimination.)","article":"Art. 10(5)","action":"Calculate the ratio. If below 0.8 for any group, immediately proceed to Phase 4. Document the result."},
-            {"id":"2.5","q":"Has the tool been checked for differences in selection rates across multiple demographic groups simultaneously — gender, age bracket, and nationality? (Selection Rate by Subgroup)","article":"Art. 10(5)","action":"Divide candidates into subgroups by gender, age, and nationality. Calculate the hire rate per subgroup. Document any group more than 10 percentage points below the highest-performing group."},
-            {"id":"2.6","q":"Have you checked whether non-protected features — such as nationality, university name, residential postcode, or sporting activity — correlate significantly with hiring outcomes? (Proxy Variable Check)","article":"Art. 10(5)","action":"For each non-protected feature, check whether candidates with different values are hired at substantially different rates. If yes, document as a potential proxy variable and escalate to Phase 3."},
-            {"id":"2.7","q":"Has the supplier confirmed that the tool does not use identified proxy variables as primary decision factors, or provided an explanation of how they are handled?","article":"Art. 10, 13","action":"Contact the supplier with a list of proxy variables from Q2.6. Request a written explanation. If the supplier cannot respond, document as a high-severity risk in Phase 3."},
+            {"id":"2.1","q":"Has the supplier given you a written description of the data used to train the tool, including whether it is representative of different genders, age groups and nationalities?","article":"Art. 10, 10(5), 26(4)","action":"Request a written description and demographic breakdown of the training data from the supplier. If the supplier refuses or cannot provide this, document the refusal as a high-severity risk in Phase 3."},
+            {"id":"2.2","q":"Has a check been done comparing how often different groups get hired — for example, older versus younger applicants, or male versus female applicants (Disparate Impact Ratio)?","article":"Art. 10(5)","action":"Work out the hire rate for each group: (number hired ÷ number who applied) × 100. Then divide the lower rate by the higher rate. Example: if 20% of women and 40% of men are hired, 20 ÷ 40 = 0.5. Any result below 0.8 is a warning sign — document the result and proceed to Phase 4."},
+            {"id":"2.3","q":"Have you checked whether things like university name, home postcode, nationality, or hobbies are quietly linked to who gets hired, even though they aren't official protected characteristics? These can act as a hidden stand-in for gender, age, or nationality (Proxy Variable Check).","article":"Art. 10(5)","action":"For each feature (for example, postcode), compare the hire rate of candidates with different values for that feature. Example: if candidates from Postcode A are hired at 45% but candidates from Postcode B are hired at only 15%, that gap suggests postcode may be acting as a hidden stand-in for a protected group. If you find a gap like this, document it and proceed to Phase 4."},
         ]
     },
     {
-        "name": "Phase 3 — Risk Management",
+        "name": "Phase 3 - Risk Management",
         "color": "phase-3",
         "articles": "Articles: 9 · 9(2) · 26(5)",
         "purpose": "Translate provider-facing Article 9 into a deployer-side risk register, anchored in the Article 26(5) monitoring and incident-reporting duty. The bias findings from Phase 2 are the primary evidence base for this register.",
@@ -102,7 +98,7 @@ PHASES = [
         ]
     },
     {
-        "name": "Phase 4 — Bias Mitigation",
+        "name": "Phase 4 - Bias Mitigation",
         "color": "phase-4",
         "articles": "Articles: 9 · 10 · 26(5) · 26(6)",
         "purpose": "Triggered only when Phase 2 detects a bias violation. If Phase 2 found no violations, skip this phase but document that it was skipped with supporting metric evidence.",
@@ -114,7 +110,7 @@ PHASES = [
         ]
     },
     {
-        "name": "Phase 5 — Human Oversight",
+        "name": "Phase 5 - Human Oversight",
         "color": "phase-5",
         "articles": "Articles: 4 · 9(2) · 14 · 26(2) · 26(5) · 26(6)",
         "purpose": "Assign a named oversight person, establish override authority, and monitor continuously. This phase is ongoing for as long as the AI tool is in use. Article 26(5) covers ongoing monitoring; Article 26(6) covers the six-month log-retention duty.",
@@ -138,7 +134,7 @@ def ans_key(phase_idx, q_id):
 # Header
 st.markdown("## Lightweight Bias Risk Assessment Framework")
 st.markdown(
-    "**For SMEs deploying AI in hiring — EU AI Act Compliance**  \n"
+    "**For SMEs deploying AI in hiring - EU AI Act Compliance**  \n"
     "Work through each phase in order. Select **Yes** or **No** for every question. "
     "If the answer is No, complete the required action before moving on. "
     "Keep this completed checklist as your compliance evidence."
@@ -171,9 +167,9 @@ for i, phase in enumerate(PHASES):
         st.markdown(
             '<div class="phase4-notice">'
             '<strong>Conditional phase.</strong> Complete this phase only if Phase 2 detected a bias violation '
-            '(disparate impact ratio below 0.8 or a statistically significant demographic parity violation). '
+            '(disparate impact ratio below 0.8). '
             'If Phase 2 found no violations, select Yes for all questions and note '
-            '"Phase skipped — no violation detected" in your compliance record.'
+            '"Phase skipped - no violation detected" in your compliance record.'
             '</div>',
             unsafe_allow_html=True
         )
@@ -212,7 +208,7 @@ for i, phase in enumerate(PHASES):
 # Summary
 st.markdown("### Compliance Summary")
 st.markdown(
-    "The summary shows your current assessment status across all 28 questions. "
+    "The summary shows your current assessment status across all questions. "
     "All questions must be answered Yes before this assessment is complete. "
     "Any No answer requires the corresponding action to be completed and documented before resubmitting."
 )
@@ -254,7 +250,7 @@ from datetime import datetime
 all_complete = (all_yes == total_q)
 
 if all_complete:
-    st.success("All 28 questions answered Yes. Your assessment is complete.")
+    st.success(f"All {total_q} questions answered Yes. Your assessment is complete.")
     doc_type  = "Completion Confirmation"
     doc_label = "Download Completion Confirmation"
     doc_note  = (
@@ -304,7 +300,7 @@ if sme_name.strip():
     if all_complete:
         lines.append(
             "This document confirms that the above-named organisation has "
-            "completed all 28 questions of the Lightweight Bias Risk Assessment "
+            f"completed all {total_q} questions of the Lightweight Bias Risk Assessment "
             "Framework and answered Yes to each item. This record serves as "
             "compliance evidence under Article 26(5) of Regulation (EU) "
             "2024/1689 (EU AI Act)."
@@ -312,7 +308,7 @@ if sme_name.strip():
     else:
         lines.append(
             "This document is a progress report only. The above-named organisation "
-            "has not yet completed all 28 questions of the Lightweight Bias Risk "
+            f"has not yet completed all {total_q} questions of the Lightweight Bias Risk "
             "Assessment Framework. This document does not constitute compliance "
             "evidence under Article 26(5) of Regulation (EU) 2024/1689 (EU AI Act). "
             "Complete all outstanding actions and answer all questions Yes to obtain "
